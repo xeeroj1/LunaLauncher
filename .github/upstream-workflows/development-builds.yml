@@ -1,0 +1,124 @@
+name: Development Builds
+
+on:
+  workflow_call:
+    inputs:
+      platforms:
+        required: true
+        type: string
+      upload-artifacts:
+        type: boolean
+        default: false
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: >-
+      ${{ fromJSON('{"windows":"Windows","linux":"Linux","macos-arm":"macOS Apple Silicon","macos-intel":"macOS Intel"}')[matrix.platform] }}
+    runs-on: >-
+      ${{ fromJSON('{"windows":"windows-latest","linux":"ubuntu-22.04","macos-arm":"macos-latest","macos-intel":"macos-15-intel"}')[matrix.platform] }}
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(inputs.platforms || '["windows","linux","macos-arm","macos-intel"]') }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11
+
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/tauri/src-tauri
+          save-if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # XProtect can lock the DMG staging directory while hdiutil needs it.
+      # https://github.com/actions/runner-images/issues/7522
+      - name: Stop XProtect before bundling
+        if: runner.os == 'macOS'
+        timeout-minutes: 1
+        run: |
+          sudo pkill -9 XProtect >/dev/null 2>&1 || true
+          while pgrep XProtect >/dev/null; do sleep 3; done
+
+      - name: Build development bundle
+        run: pnpm --filter @refract/tauri-poc build --verbose
+
+      - name: Verify development bundles
+        id: bundles
+        shell: bash
+        run: |
+          bundle_dir=apps/tauri/src-tauri/target/release/bundle
+          case "$RUNNER_OS" in
+            Windows) paths=('nsis/*.exe' 'msi/*.msi') ;;
+            Linux) paths=('appimage/*.AppImage' 'deb/*.deb' 'rpm/*.rpm') ;;
+            macOS) paths=('dmg/*.dmg') ;;
+            *) printf '::error::Unsupported bundle OS %s\n' "$RUNNER_OS"; exit 1 ;;
+          esac
+
+          for pattern in "${paths[@]}"; do
+            if ! compgen -G "$bundle_dir/$pattern" >/dev/null; then
+              printf '::error::Missing bundle matching %s\n' "$bundle_dir/$pattern"
+              exit 1
+            fi
+          done
+
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            paths+=('macos/*.app.tar.gz')
+          fi
+
+          {
+            printf 'paths<<EOF\n'
+            printf '%s\n' "${paths[@]/#/$bundle_dir/}"
+            printf 'EOF\n'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload development artifacts
+        id: upload
+        if: inputs.upload-artifacts || (github.event_name == 'workflow_dispatch' && !inputs.platforms)
+        continue-on-error: ${{ github.event_name == 'push' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: >-
+            ${{ format('refract-{0}', matrix.platform == 'macos-arm' && 'macos-arm64' || matrix.platform) }}
+          path: ${{ steps.bundles.outputs.paths }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report artifact delivery failure
+        if: github.event_name == 'push' && steps.upload.outcome == 'failure'
+        shell: bash
+        run: echo '::warning::The bundles passed verification, but GitHub did not receive the artifacts.'

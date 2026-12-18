@@ -1,0 +1,23 @@
+{
+  "id": "dark",
+  "name": "Luna Midnight",
+  "author": "Luna Launcher (based on Refract)",
+  "version": "1.0.0",
+  "colors": {
+    "bg-base": "#111525",
+    "bg-surface": "#1a2238",
+    "bg-overlay": "#232d46",
+    "bg-hover": "#303b57",
+    "text-primary": "#f3f1ff",
+    "text-secondary": "#b0b9d1",
+    "text-muted": "#8992af",
+    "accent": "#a395fa",
+    "accent-hover": "#baaaff",
+    "accent-fg": "#151529",
+    "success": "#4ade80",
+    "warning": "#fbbf24",
+    "error": "#f87171",
+    "border": "#303b57",
+    "radius": "8px"
+  }
+}
