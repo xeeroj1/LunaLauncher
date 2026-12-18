@@ -1,3 +1,4 @@
+import lunaLogo from '@/assets/luna-logo.png'
 import { useState, useEffect, useRef, useId } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import type React from 'react'
@@ -46,26 +47,8 @@ interface Props {
   onSnapshotRestore?: (id: string, snapshotId: string) => Promise<void>
 }
 
-const IrisLogo = () => (
-  <svg
-    viewBox="-110 -110 220 220"
-    xmlns="http://www.w3.org/2000/svg"
-    style={{
-      width: 34,
-      height: 34,
-      flexShrink: 0,
-      filter: 'drop-shadow(0 2px 6px var(--ni-p-glow, var(--accent-tint)))',
-    }}
-  >
-    <polygon points="0,-92 14,0 0,92 -14,0" fill="#5316D4" />
-    <polygon points="0,-92 14,0 0,92 -14,0" fill="#3D0FA3" transform="rotate(30)" />
-    <polygon points="0,-92 14,0 0,92 -14,0" fill="#8A52FF" transform="rotate(60)" />
-    <polygon points="0,-92 14,0 0,92 -14,0" fill="#3D0FA3" transform="rotate(90)" />
-    <polygon points="0,-92 14,0 0,92 -14,0" fill="#5316D4" transform="rotate(120)" />
-    <polygon points="0,-92 14,0 0,92 -14,0" fill="#8A52FF" transform="rotate(150)" />
-    <circle r="24" fill="#1B044F" />
-    <circle r="6" fill="#ECE4FF" />
-  </svg>
+const LunaLogo = () => (
+  <img src={lunaLogo} width={34} height={34} alt="" style={{ flexShrink: 0 }} />
 )
 
 export function EditInstanceDialog({
@@ -385,7 +368,7 @@ export function EditInstanceDialog({
               flexShrink: 0,
             }}
           >
-            <IrisLogo />
+            <LunaLogo />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flex: 1, minWidth: 0 }}>
               <h2
                 style={{

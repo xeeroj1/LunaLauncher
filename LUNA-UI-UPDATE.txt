@@ -1,0 +1,8 @@
+Luna Launcher - UI refresh (design preview)
+1. Close the launcher and its development console.
+2. Extract this archive directly into your existing LunaLauncher-Refract-0.1 folder (the folder containing BUILD-WINDOWS.bat), agreeing to replace the listed files.
+3. Launch BUILD-WINDOWS.bat, enter your own Microsoft application ID, select 1.
+4. Verify the home screen and library: the account shortcut, collapse navigation, create-instance action, and server panel. No data migration is needed. The app version remains 0.1.0 until the design is verified on Windows.
+This update only contains UI files, a new original moonlit landscape asset, and a changelog fragment. Server status/connection logic, Minecraft installation, Microsoft login and user data are unchanged. The server panel radius now follows the theme.
+Verification: renderer typecheck passed, 54/54 renderer tests passed, IPC and locale contract checks passed, Vite production build passed. Native Windows visual smoke test pending. Browser executable unavailable in the test environment.
+Artwork: original AI-generated panoramic moonlit alpine landscape, created with the built-in image generator and saved as apps/renderer/src/renderer/src/assets/luna-night.webp.

@@ -14,7 +14,9 @@ export function LunaServerPanel({ onCreate }: { onCreate: () => void }) {
     setChecking(true)
     try {
       const result = await api.mc.pingServer(LUNA_SERVER.address)
-      setStatus(result ? `${result.online}/${result.max} · ${result.latencyMs} ms` : t.home.lunaOffline)
+      setStatus(
+        result ? `${result.online}/${result.max} · ${result.latencyMs} ms` : t.home.lunaOffline
+      )
     } catch {
       setStatus(t.home.lunaOffline)
     } finally {
@@ -35,7 +37,7 @@ export function LunaServerPanel({ onCreate }: { onCreate: () => void }) {
     <section
       style={{
         padding: 20,
-        borderRadius: 12,
+        borderRadius: 'var(--radius)',
         background: 'linear-gradient(120deg, var(--surface), var(--accent-tint))',
         border: '1px solid var(--accent)',
         marginBottom: 20,

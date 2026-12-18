@@ -2211,27 +2211,33 @@ function Library() {
 
   return (
     <div className="library-dashboard">
-      {/* Greeting + clock */}
-      <div className="library-hero">
-        <div>
-          <div className="library-kicker">{greeting(t)}</div>
-          <div className="library-title">
-            <span>{t.home.readyFor}</span>
-            <strong>{activeAccount?.username ?? t.sidebar.guest}</strong>
-          </div>
+      <section className="library-hero luna-dashboard-hero">
+        <div className="luna-hero-content">
+          <div className="luna-hero-edition">Minecraft: Java Edition</div>
+          <h1 className="luna-hero-heading">
+            {activeAccount
+              ? `${greeting(t)} ${activeAccount.username}`
+              : greeting(t).replace(/[,，]$/, '!')}
+          </h1>
           <div
-            className="library-status"
-            style={{ color: hasProfile && canPlayMinecraft ? 'var(--grass)' : 'var(--gold)' }}
+            className="library-status luna-hero-status"
+            data-ready={hasProfile && canPlayMinecraft}
           >
+            <span className="luna-status-dot" aria-hidden="true" />
             {hasProfile && canPlayMinecraft
               ? t.home.playEnabled
               : hasProfile
                 ? t.home.licenseRequired
                 : t.home.signInToPlay}
           </div>
+          {(!hasProfile || !canPlayMinecraft) && (
+            <Button asChild variant="primary" size="lg" className="luna-hero-account">
+              <Link to="/account">{t.nav.account}</Link>
+            </Button>
+          )}
         </div>
-        <div className="library-clock">{timeStr}</div>
-      </div>
+        <div className="library-clock luna-hero-clock">{timeStr}</div>
+      </section>
 
       <LunaServerPanel onCreate={() => setCreateOpen(true)} />
 
@@ -2288,9 +2294,10 @@ function Library() {
         {/* Header row */}
         <div className="library-control-bar" style={{ marginBottom: 12 }}>
           <div className="library-tabs">
-            <span style={{ fontSize: 13, fontWeight: 750, color: 'var(--ink)', marginRight: 2 }}>
+            <h2 className="luna-section-title">
               {t.home.yourInstances}
-            </span>
+              <span className="luna-instance-count">{instances.length}</span>
+            </h2>
             {(['recent', 'pinned', 'all'] as const).map((tab) => (
               <button
                 className="launcher-tab"

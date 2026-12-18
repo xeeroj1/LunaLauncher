@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Instance } from '@refract/core'
 import { PixelScene, loaderToScene } from '@/components/ui/PixelScene'
 import { Button } from '@/components/ui/Button'
+import { Library, Add } from '@/components/ui/Icon'
 import { useT, type T } from '@/i18n'
 import { getFilePath } from '@/lib/file-path'
 import { registerNativeDropTarget } from '@/lib/native-drop'
@@ -544,56 +545,18 @@ export function EmptyLibrary({ onOpen }: { onOpen: () => void }) {
   const t = useT()
 
   return (
-    <div className="launcher-panel" style={{ padding: '60px 40px', textAlign: 'center' }}>
-      <div
-        style={{
-          width: 72,
-          height: 72,
-          margin: '0 auto 16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="72"
-          height="72"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#b48aff"
-          aria-hidden="true"
-        >
-          <g stroke="#b48aff" strokeWidth="1.2" strokeLinejoin="miter">
-            <polygon points="3,14 12,10 21,14 12,18" fill="#b48aff" fillOpacity="0.35" />
-            <polygon points="3,10 12,6 21,10 12,14" fill="#b48aff" fillOpacity="0.55" />
-            <polygon points="3,6 12,2 21,6 12,10" fill="#b48aff" fillOpacity="0.85" />
-          </g>
-          <g stroke="#b48aff" strokeLinecap="round" strokeWidth="1" opacity="0.7">
-            <line x1="6" y1="20" x2="9" y2="20" />
-            <line x1="10.5" y1="20" x2="13.5" y2="20" />
-            <line x1="15" y1="20" x2="18" y2="20" />
-            <line x1="8" y1="22" x2="16" y2="22" opacity="0.5" />
-          </g>
-        </svg>
+    <section className="launcher-panel luna-empty-library">
+      <div className="luna-empty-symbol" aria-hidden="true">
+        <Library size={38} />
       </div>
-      <p style={{ fontWeight: 600, fontSize: 15, color: 'var(--ink)', margin: '0 0 6px' }}>
-        {t.home.emptyTitle}
-      </p>
-      <p
-        style={{
-          fontSize: 13,
-          color: 'var(--ink-3)',
-          margin: '0 0 20px',
-          maxWidth: 320,
-          marginInline: 'auto',
-        }}
-      >
-        {t.home.emptyDesc}
-      </p>
-      <Button variant="primary" size="lg" onClick={onOpen} style={{ margin: '0 auto' }}>
+      <div className="luna-empty-copy">
+        <h3>{t.home.emptyTitle}</h3>
+        <p>{t.home.emptyDesc}</p>
+      </div>
+      <Button variant="primary" size="lg" onClick={onOpen} className="luna-empty-action">
+        <Add size={18} />
         {t.home.emptyBtn}
       </Button>
-    </div>
+    </section>
   )
 }

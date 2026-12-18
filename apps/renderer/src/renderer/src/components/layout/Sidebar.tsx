@@ -28,7 +28,6 @@ import { useT } from '@/i18n'
 import { useThemeStore } from '@/stores/theme'
 import { loadSkinFaceDataUrl, subscribeSkinFaceRefresh } from '@/lib/skin-face'
 import { SkinViewer3DLazy } from '../ui/SkinViewer3DLazy'
-import discordIcon from '@/assets/discord-icon.webp'
 
 interface Friend {
   uuid: string
@@ -53,6 +52,8 @@ function NavItem({ to, label, icon: Icon, exact, compact }: NavItemProps) {
     <Link
       to={to as '/'}
       title={compact ? label : undefined}
+      aria-current={active ? 'page' : undefined}
+      className="luna-nav-item"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
@@ -61,11 +62,11 @@ function NavItem({ to, label, icon: Icon, exact, compact }: NavItemProps) {
         alignItems: 'center',
         justifyContent: compact ? 'center' : 'flex-start',
         gap: compact ? 0 : 10,
-        padding: compact ? '9px 0' : '9px 10px',
-        borderRadius: 'var(--radius-sm)',
+        padding: compact ? '10px 0' : '10px 12px',
+        borderRadius: 'var(--radius-md)',
         color: active ? 'var(--ink)' : hover ? 'var(--ink)' : 'var(--ink-2)',
         fontSize: 13,
-        fontWeight: 500,
+        fontWeight: active ? 650 : 500,
         textDecoration: 'none',
         background: active
           ? 'var(--sidebar-item-active-bg)'
@@ -81,9 +82,9 @@ function NavItem({ to, label, icon: Icon, exact, compact }: NavItemProps) {
         <div
           style={{
             position: 'absolute',
-            left: -13,
-            top: 6,
-            bottom: 6,
+            left: 0,
+            top: 9,
+            bottom: 9,
             width: 3,
             background: 'var(--accent)',
             borderRadius: 'calc(var(--radius) * 0.25)',
@@ -162,10 +163,11 @@ function AvatarBlock({ compact }: { compact: boolean }) {
         width: 38,
         height: 38,
         flexShrink: 0,
-        border: '1px solid #000',
+        border: '1px solid color-mix(in srgb, var(--ink) 13%, transparent)',
+        borderRadius: 'var(--radius-sm)',
         position: 'relative',
         overflow: 'hidden',
-        background: '#1a1f2e',
+        background: 'var(--surface-2)',
         imageRendering: 'pixelated',
       }}
     >
@@ -218,8 +220,7 @@ function AvatarBlock({ compact }: { compact: boolean }) {
         alignItems: 'center',
         gap: 10,
         minHeight: 52,
-        padding: '6px 6px 12px',
-        borderBottom: '1px solid var(--sb-line)',
+        padding: '10px 8px',
       }}
     >
       {avatar}
@@ -1073,10 +1074,6 @@ export function Sidebar() {
   }, [compact, sidebarWidth])
   const toggleCollapsed = () =>
     setLayoutOverride({ sidebarWidth: compact ? lastExpanded.current : '60px' })
-  const openDiscord = () => {
-    void api.discord.openInvite()
-  }
-
   const navItems: NavItemProps[] = [
     { to: '/', label: t.nav.library, icon: Library, exact: true },
     { to: '/browse/', label: t.nav.browse, icon: PackageSearch, exact: false },
@@ -1124,17 +1121,17 @@ export function Sidebar() {
             display: 'flex',
             alignItems: 'center',
             gap: 10,
-            padding: '0 6px 12px',
+            padding: '4px 6px 18px',
             borderBottom: '1px solid var(--sb-line)',
             marginBottom: 8,
           }}
         >
-          <LunaLogo size={32} />
+          <LunaLogo size={38} />
           <span
             style={{
-              fontSize: 16,
+              fontSize: 17,
               fontWeight: 800,
-              letterSpacing: '.14em',
+              letterSpacing: '.06em',
               color: 'var(--ink)',
               lineHeight: 1,
             }}
@@ -1149,9 +1146,10 @@ export function Sidebar() {
         style={{
           textDecoration: 'none',
           display: 'block',
-          borderRadius: 'var(--radius-xs)',
+          borderRadius: 'var(--radius-md)',
+          background: 'var(--surface)',
           transition: 'background 100ms, border-color 100ms',
-          border: '1px solid transparent',
+          border: '1px solid color-mix(in srgb, var(--ink) 9%, transparent)',
           marginBottom: 10,
         }}
         onMouseEnter={(e) => {
@@ -1161,8 +1159,8 @@ export function Sidebar() {
         }}
         onMouseLeave={(e) => {
           const el = e.currentTarget as HTMLElement
-          el.style.background = 'transparent'
-          el.style.borderColor = 'transparent'
+          el.style.background = 'var(--surface)'
+          el.style.borderColor = 'color-mix(in srgb, var(--ink) 9%, transparent)'
         }}
       >
         <AvatarBlock compact={compact} />
@@ -1183,7 +1181,7 @@ export function Sidebar() {
           {t.nav.header}
         </div>
       )}
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
         {navItems.map((n) => (
           <NavItem key={n.to} {...n} compact={compact} />
         ))}
@@ -1211,56 +1209,6 @@ export function Sidebar() {
           exact={true}
           compact={compact}
         />
-        <button
-          title={compact ? t.nav.discord : undefined}
-          onClick={openDiscord}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: compact ? 'center' : 'flex-start',
-            gap: compact ? 0 : 10,
-            padding: compact ? '9px 0' : '8px 10px',
-            borderRadius: 'var(--radius-xs)',
-            color: 'var(--ink-2)',
-            fontSize: 13,
-            fontWeight: 500,
-            background: 'none',
-            border: '1px solid transparent',
-            cursor: 'pointer',
-            textAlign: 'left',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.color = '#5865F2'
-            e.currentTarget.style.background = 'rgba(88,101,242,.1)'
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.color = 'var(--ink-2)'
-            e.currentTarget.style.background = 'none'
-          }}
-        >
-          <div
-            style={{
-              width: compact ? 20 : 18,
-              height: compact ? 20 : 18,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <img
-              src={discordIcon}
-              alt="Discord"
-              style={{
-                width: compact ? 20 : 16,
-                height: compact ? 20 : 16,
-                objectFit: 'contain',
-                opacity: 0.75,
-              }}
-            />
-          </div>
-          {!compact && <span>{t.nav.discord}</span>}
-        </button>
         <div style={{ marginTop: 6, paddingTop: 8, borderTop: '1px solid var(--sb-line)' }}>
           <CollapseToggle
             compact={compact}

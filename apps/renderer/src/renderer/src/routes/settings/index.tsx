@@ -1,3 +1,4 @@
+import lunaLogo from '@/assets/luna-logo.png'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -1911,22 +1912,7 @@ function Settings() {
       {/* About */}
       <Panel title={t.settings.about}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="-110 -110 220 220"
-            width={48}
-            height={48}
-            style={{ flexShrink: 0 }}
-          >
-            <polygon points="0,-92 14,0 0,92 -14,0" fill="#5316D4" />
-            <polygon points="0,-92 14,0 0,92 -14,0" fill="#3D0FA3" transform="rotate(30)" />
-            <polygon points="0,-92 14,0 0,92 -14,0" fill="#8A52FF" transform="rotate(60)" />
-            <polygon points="0,-92 14,0 0,92 -14,0" fill="#3D0FA3" transform="rotate(90)" />
-            <polygon points="0,-92 14,0 0,92 -14,0" fill="#5316D4" transform="rotate(120)" />
-            <polygon points="0,-92 14,0 0,92 -14,0" fill="#8A52FF" transform="rotate(150)" />
-            <circle r="24" fill="#1B044F" />
-            <circle r="6" fill="#ECE4FF" />
-          </svg>
+          <img src={lunaLogo} width={56} height={56} alt="" style={{ flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
               <span
@@ -1937,7 +1923,7 @@ function Settings() {
                   color: 'var(--ink)',
                 }}
               >
-                REFRACT
+                LUNA LAUNCHER
               </span>
               <span
                 style={{
@@ -1961,11 +1947,11 @@ function Settings() {
               <Button
                 variant="secondary"
                 onClick={() => {
-                  void api.external.open('https://github.com/RefractMC/Refract_MC')
+                  void api.external.open('https://github.com/xeeroj1/LunaLauncher')
                 }}
                 style={{ height: 30 }}
               >
-                Refract · GitHub
+                Luna · GitHub
               </Button>
             </div>
           </div>

@@ -2232,3 +2232,228 @@ html[data-window-transparent='true'] .launcher-statusbar {
     background: var(--surface-opaque, var(--surface)) !important;
   }
 }
+
+/* Luna library refresh - the existing theme engine supplies the palette. */
+.library-dashboard {
+  gap: 20px;
+}
+
+.library-hero.luna-dashboard-hero {
+  position: relative;
+  min-height: 214px;
+  padding: 28px 30px;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent);
+  background: var(--surface);
+}
+
+.luna-dashboard-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 34%;
+  z-index: -1;
+  background: url('../assets/luna-night.webp') right 12% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+html[data-theme='light'] .luna-dashboard-hero::before {
+  opacity: 0.36;
+}
+
+html[data-theme-gradients='off'] .luna-dashboard-hero::before {
+  display: none;
+}
+
+@media (prefers-contrast: more) {
+  .luna-dashboard-hero::before {
+    display: none;
+  }
+}
+
+.luna-hero-content {
+  position: relative;
+  max-width: 660px;
+  min-width: 0;
+  z-index: 1;
+}
+
+.luna-hero-edition {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+
+.luna-hero-heading {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.library-status.luna-hero-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.luna-hero-status[data-ready='true'] {
+  color: var(--grass);
+}
+
+.luna-status-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.luna-hero-account {
+  margin-top: 20px;
+  min-width: 136px;
+  justify-content: center;
+}
+
+.library-clock.luna-hero-clock {
+  justify-self: end;
+  align-self: end;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 17, 33, 0.62);
+  color: #e9e5ff;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.luna-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.luna-instance-count {
+  min-width: 24px;
+  padding: 3px 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 650;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  background: var(--surface-3);
+}
+
+.library-dashboard .library-control-bar {
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.library-dashboard .library-tabs,
+.library-dashboard .library-filter-row,
+.library-dashboard .library-action-row {
+  flex-wrap: wrap;
+}
+
+.library-dashboard .launcher-tab {
+  height: 32px;
+  font-size: 12px;
+  padding-inline: 12px;
+}
+
+.launcher-panel.luna-empty-library {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  min-height: 150px;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.luna-empty-symbol {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 70px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: var(--radius-xl);
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.luna-empty-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.luna-empty-copy h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.luna-empty-copy p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.luna-empty-action {
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.luna-nav-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-theme-gradients='off'] .luna-hero-clock {
+  color: var(--ink-2);
+  background: var(--surface-3);
+}
+
+@media (max-width: 1080px) {
+  .library-hero.luna-dashboard-hero {
+    padding: 24px;
+    min-height: 180px;
+  }
+
+  .launcher-panel.luna-empty-library {
+    flex-wrap: wrap;
+    padding: 22px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .luna-dashboard-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .library-clock.luna-hero-clock {
+    justify-self: start;
+  }
+
+  .luna-empty-action {
+    margin-left: 86px;
+  }
+}
